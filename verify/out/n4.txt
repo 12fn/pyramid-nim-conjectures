@@ -1,0 +1,27 @@
+n=4 states=42 maxGrundy=4 time=0.00s
+GrT 4 4
+Ttrunc n=4 j=0 rows=4 gr=4
+Ttrunc n=4 j=1 rows=3 gr=2
+Ttrunc n=4 j=2 rows=2 gr=2
+Ttrunc n=4 j=3 rows=1 gr=0
+Ttrunc n=4 j=4 rows=0 gr=0
+M n=4 k=0 l=0 gr=2
+M n=4 k=0 l=1 gr=3
+M n=4 k=0 l=2 gr=0
+M n=4 k=0 l=3 gr=1
+M n=4 k=1 l=0 gr=3
+M n=4 k=1 l=1 gr=2
+M n=4 k=1 l=2 gr=1
+M n=4 k=1 l=3 gr=0
+M n=4 k=2 l=0 gr=0
+M n=4 k=2 l=1 gr=1
+M n=4 k=2 l=2 gr=2
+M n=4 k=2 l=3 gr=3
+M n=4 k=3 l=0 gr=1
+M n=4 k=3 l=1 gr=0
+M n=4 k=3 l=2 gr=3
+M n=4 k=3 l=3 gr=2
+B n=4 mask=0 k=0 gr=2
+B n=4 mask=1 k=1 gr=3
+B n=4 mask=2 k=1 gr=3
+B n=4 mask=3 k=2 gr=2

@@ -1,0 +1,6 @@
+T_14: Gr = 13; option values = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15]; mex = 13
+T_14^1: Gr = 10; option values = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15]; mex = 10
+T_14^2: Gr = 10; option values = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 15]; mex = 10
+M_14(13,10): Gr = 15; option values = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]; mex = 15
+T_14 options M_14(13,k) values: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 15, 11, 12, 10]
+local mex-consistency checks: 8176, failures: 0 []

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Counterexamples to three conjectures on Pyramid Nim"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+date-released: 2026-12-18
+year: 2026
+url: "https://github.com/12fn/pyramid-nim-conjectures"
+repository-code: "https://github.com/12fn/pyramid-nim-conjectures"
+license: Apache-2.0
+keywords:
+  - Pyramid Nim
+  - impartial games
+  - Sprague-Grundy
+  - counterexample
+  - Lean 4
+references:
+  - type: article
+    title: "Pyramid Nim"
+    authors:
+      - family-names: Curran
+        given-names: Stephen J.
+      - family-names: Gray
+        given-names: Daniel
+      - family-names: Locke
+        given-names: Stephen C.
+      - family-names: Low
+        given-names: Richard M.
+    journal: "Integers"
+    volume: 22
+    issue: "G2"
+    year: 2022
+    doi: "10.5281/zenodo.10999630"

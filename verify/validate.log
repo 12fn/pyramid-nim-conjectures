@@ -1,0 +1,117 @@
+ok   Observation 1 (paths (1,)) Gr = XOR of lengths = 1
+ok   Observation 1 (paths (3,)) Gr = XOR of lengths = 3
+ok   Observation 1 (paths (1, 2)) Gr = XOR of lengths = 3
+ok   Observation 1 (paths (2, 3)) Gr = XOR of lengths = 1
+ok   Observation 1 (paths (1, 2, 3)) Gr = XOR of lengths = 0
+ok   Observation 1 (paths (4, 4)) Gr = XOR of lengths = 0
+ok   Observation 1 (paths (2, 5, 6)) Gr = XOR of lengths = 1
+ok   Theorem 1 spider legs=(1,): Gr = mex(S) = 2
+ok   Theorem 1 spider legs=(2,): Gr = mex(S) = 3
+ok   Theorem 1 spider legs=(1, 1): Gr = mex(S) = 2
+ok   Theorem 1 spider legs=(1, 2): Gr = mex(S) = 4
+ok   Theorem 1 spider legs=(2, 2): Gr = mex(S) = 1
+ok   Theorem 1 spider legs=(1, 2, 3): Gr = mex(S) = 4
+ok   Theorem 1 spider legs=(3, 3, 1): Gr = mex(S) = 4
+ok   Theorem 1 spider legs=(4, 1): Gr = mex(S) = 6
+ok   Theorem 1 spider legs=(2, 2, 2, 2): Gr = mex(S) = 1
+ok   Theorem 1 spider legs=(1, 3): Gr = mex(S) = 4
+ok   Theorem 1 spider legs=(4,): Gr = mex(S) = 5
+ok   Theorem 1 spider legs=(4, 4, 2, 1): Gr = mex(S) = 8
+ok   Theorem 1 spider legs=(1, 4, 4, 1): Gr = mex(S) = 2
+ok   Theorem 1 spider legs=(3, 2, 1, 3): Gr = mex(S) = 4
+ok   Theorem 1 spider legs=(1,): Gr = mex(S) = 2
+ok   Theorem 1 spider legs=(1,): Gr = mex(S) = 2
+ok   Theorem 1 spider legs=(2, 4, 1, 2): Gr = mex(S) = 8
+ok   Theorem 1 spider legs=(4, 2, 3, 2): Gr = mex(S) = 8
+ok   Theorem 1 spider legs=(4, 3): Gr = mex(S) = 8
+ok   Theorem 1 spider legs=(4,): Gr = mex(S) = 5
+ok   Theorem 1 spider legs=(2,): Gr = mex(S) = 3
+ok   Theorem 1 spider legs=(1, 3, 4): Gr = mex(S) = 8
+ok   Theorem 1 spider legs=(3, 3): Gr = mex(S) = 4
+ok   Theorem 1 spider legs=(4, 1, 4, 2): Gr = mex(S) = 8
+ok   Theorem 2 Gr(B_0) = 1
+ok   Theorem 2 Gr(B_1) = 2
+ok   Theorem 2 Gr(B_2) = 1
+ok   Theorem 2 Gr(B_3) = 4
+ok   Example 2: T_3 has 3 moves up to isomorphism (found 3, 5 raw)
+ok   n=1: every reachable removed set is a Young diagram in the staircase
+ok   n=1: reachable positions = 2 = Catalan(2) = 2
+ok   n=1: method A == method B on all 2 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_1^0) = 1
+ok   [B] Lemma 3/4: 1 <= Gr(T_1) = 1 <= 1
+ok   n=2: every reachable removed set is a Young diagram in the staircase
+ok   n=2: reachable positions = 5 = Catalan(3) = 5
+ok   n=2: method A == method B on all 5 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_2^1) = 0
+ok   [B] Theorem 4 Gr(T_2^0) = 2
+ok   [B] Lemma 3/4: 1 <= Gr(T_2) = 2 <= 2
+ok   n=3: every reachable removed set is a Young diagram in the staircase
+ok   n=3: reachable positions = 14 = Catalan(4) = 14
+ok   n=3: method A == method B on all 14 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_3^2) = 1
+ok   [B] Theorem 4 Gr(T_3^1) = 0
+ok   [B] Theorem 5 Gr(T_3^0) = 1
+ok   [B] Proposition 1 Gr(B_3^k) = sigma(n,k) for all 2^1 third-row subsets
+ok   [B] Lemma 3/4: 1 <= Gr(T_3) = 1 <= 3
+ok   n=4: every reachable removed set is a Young diagram in the staircase
+ok   n=4: reachable positions = 42 = Catalan(5) = 42
+ok   n=4: method A == method B on all 42 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_4^3) = 0
+ok   [B] Theorem 4 Gr(T_4^2) = 2
+ok   [B] Theorem 5 Gr(T_4^1) = 2
+ok   [B] Proposition 1 Gr(B_4^k) = sigma(n,k) for all 2^2 third-row subsets
+ok   [B] Lemma 3/4: 1 <= Gr(T_4) = 4 <= 4
+ok   n=5: every reachable removed set is a Young diagram in the staircase
+ok   n=5: reachable positions = 132 = Catalan(6) = 132
+ok   n=5: method A == method B on all 132 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_5^4) = 1
+ok   [B] Theorem 4 Gr(T_5^3) = 0
+ok   [B] Theorem 5 Gr(T_5^2) = 1
+ok   [B] Proposition 1 Gr(B_5^k) = sigma(n,k) for all 2^3 third-row subsets
+ok   [B] Lemma 3/4: 1 <= Gr(T_5) = 1 <= 5
+ok   n=6: every reachable removed set is a Young diagram in the staircase
+ok   n=6: reachable positions = 429 = Catalan(7) = 429
+ok   n=6: method A == method B on all 429 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_6^5) = 0
+ok   [B] Theorem 4 Gr(T_6^4) = 2
+ok   [B] Theorem 5 Gr(T_6^3) = 2
+ok   [B] Proposition 1 Gr(B_6^k) = sigma(n,k) for all 2^4 third-row subsets
+ok   [B] Lemma 3/4: 1 <= Gr(T_6) = 6 <= 6
+ok   n=7: every reachable removed set is a Young diagram in the staircase
+ok   n=7: reachable positions = 1430 = Catalan(8) = 1430
+ok   n=7: method A == method B on all 1430 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_7^6) = 1
+ok   [B] Theorem 4 Gr(T_7^5) = 0
+ok   [B] Theorem 5 Gr(T_7^4) = 1
+ok   [B] Proposition 1 Gr(B_7^k) = sigma(n,k) for all 2^5 third-row subsets
+ok   [B] Lemma 3/4: 1 <= Gr(T_7) = 1 <= 7
+ok   n=8: every reachable removed set is a Young diagram in the staircase
+ok   n=8: reachable positions = 4862 = Catalan(9) = 4862
+ok   n=8: method A == method B on all 4862 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_8^7) = 0
+ok   [B] Theorem 4 Gr(T_8^6) = 2
+ok   [B] Theorem 5 Gr(T_8^5) = 2
+ok   [B] Proposition 1 Gr(B_8^k) = sigma(n,k) for all 2^6 third-row subsets
+ok   [B] Lemma 3/4: 1 <= Gr(T_8) = 8 <= 8
+ok   n=9: every reachable removed set is a Young diagram in the staircase
+ok   n=9: reachable positions = 16796 = Catalan(10) = 16796
+ok   n=9: method A == method B on all 16796 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_9^8) = 1
+ok   [B] Theorem 4 Gr(T_9^7) = 0
+ok   [B] Theorem 5 Gr(T_9^6) = 1
+ok   [B] Proposition 1 Gr(B_9^k) = sigma(n,k) for all 2^7 third-row subsets
+ok   [B] Lemma 3/4: 1 <= Gr(T_9) = 1 <= 9
+ok   n=10: every reachable removed set is a Young diagram in the staircase
+ok   n=10: reachable positions = 58786 = Catalan(11) = 58786
+ok   n=10: method A == method B on all 58786 positions (mismatches 0)
+ok   [B] Theorem 3 Gr(T_10^9) = 0
+ok   [B] Theorem 4 Gr(T_10^8) = 2
+ok   [B] Theorem 5 Gr(T_10^7) = 2
+ok   [B] Proposition 1 Gr(B_10^k) = sigma(n,k) for all 2^8 third-row subsets
+ok   [B] Lemma 3/4: 1 <= Gr(T_10) = 10 <= 10
+
+FAILURES: 0
+
+real	0m7.165s
+user	0m7.125s
+sys	0m0.045s

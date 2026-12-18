@@ -1,0 +1,9 @@
+n=2 states=5 maxGrundy=2 time=0.00s
+GrT 2 2
+Ttrunc n=2 j=0 rows=2 gr=2
+Ttrunc n=2 j=1 rows=1 gr=0
+Ttrunc n=2 j=2 rows=0 gr=0
+M n=2 k=0 l=0 gr=0
+M n=2 k=0 l=1 gr=1
+M n=2 k=1 l=0 gr=1
+M n=2 k=1 l=1 gr=0

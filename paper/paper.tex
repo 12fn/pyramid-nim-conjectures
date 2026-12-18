@@ -1,0 +1,601 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Gr}{\operatorname{Gr}}
+
+\title{Counterexamples to three conjectures on Pyramid Nim}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs, data and the Lean development:
+\url{https://github.com/12fn/pyramid-nim-conjectures}.}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Pyramid Nim, introduced by Curran, Gray, Locke and Low (INTEGERS 22 (2022), \#G2), is played on a
+directed acyclic graph: a move removes the vertices of a directed path that no remaining vertex
+outside the path points into. For the triangular pyramid $T_n$ they proved several Grundy values and
+stated three conjectures, two of which together imply that $\Gr(T_n)$ is $1$ for odd $n$ and $n$ for even
+$n$. We show that all three conjectures are false. Conjectures 1 and 3 first fail at $n=14$, where
+$\Gr(T_{14})=13$; Conjecture 2 first fails at $n=21$. The counterexamples come from exact
+computation of the Grundy values of all positions reachable from $T_n$. The computation rests on a
+simple description of these positions as Young diagrams in a staircase, together with the
+observation that a legal path never changes direction. The values at $n=14$ have been checked by the
+Lean 4 kernel. The value at $n=21$ was computed by three programs, written separately, which agree.
+The statement $\Gr(T_n)=1$ for odd $n$ remains open; it holds for all odd $n\le 21$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $D$ be a finite directed acyclic graph. Following Curran, Gray, Locke and Low~\cite{CGLL}, a set
+$H$ of vertices is \emph{undominated} if no arc $yx$ of $D$ has $x\in H$ and $y\notin H$. In
+\emph{Pyramid Nim} two players alternately delete the vertex set of an undominated directed path
+(with at least one vertex) from the current digraph, and a player who cannot move loses. The
+\emph{triangular pyramid} $T_n$ is the digraph whose vertices are the squares of a two-dimensional
+brick pyramid with $n$ squares in its bottom row, with an arc from square $A$ to square $B$ whenever
+$A$ sits partially on top of $B$~\cite[Definition~3]{CGLL}. We write $\Gr$ for the Grundy value
+(Sprague--Grundy value); see~\cite{Siegel}.
+
+Curran et al.\ determine $\Gr(T_n^{j})$ for the pyramid with its top $j$ rows removed when at most
+three rows remain~\cite[Theorems 3--5]{CGLL}, and they show $1\le \Gr(T_n)\le n$~\cite[Lemma~4]{CGLL}.
+Write $M_n(k,\ell)$ for $T_n$ with its left edge shortened to $k$ squares and its right edge to $\ell$
+squares (\cite[Definition~9]{CGLL}; see Section~\ref{sec:prelim} for the precise reading). They make
+the following conjectures, quoted verbatim.
+
+\begin{conjecture}[{\cite[Conjecture~1]{CGLL}}]
+Let $n$ be a positive integer. If $k$ is an integer such that $0\le 2k\le n$, then
+$\Gr(T_n^{n-2k})=0$ if $n$ is odd, and $\Gr(T_n^{n-2k})=2k$ if $n$ is even. If $k$ is an integer
+such that $0\le 2k+1\le n$, then $\Gr(T_n^{n-2k-1})=1$ if $n$ is odd, and $\Gr(T_n^{n-2k-1})=2k$ if
+$n$ is even.
+\end{conjecture}
+
+\begin{conjecture}[{\cite[Conjecture~2]{CGLL}}]
+Let $n\ge 3$ be an odd integer and $0\le k\le n-2$ be an integer. Then, $\Gr(M_n(k,k))=1$. Also,
+$\Gr(M_n(n-1,n-1))=0$.
+\end{conjecture}
+
+\begin{conjecture}[{\cite[Conjecture~3]{CGLL}}]
+Let $n\ge 2$ be an even integer and $0\le k\le n-1$ be an integer. Then, $\Gr(M_n(n-1,k))=k-1$ if
+$k$ is odd, and $\Gr(M_n(n-1,k))=k+1$ if $k$ is even.
+\end{conjecture}
+
+They then prove~\cite[Theorem~6]{CGLL} that Conjectures~2 and~3 together imply $\Gr(T_n)=1$ for odd
+$n$ and $\Gr(T_n)=n$ for even $n$. (Conjecture~1 with $T_n^0=T_n$ gives the same values.)
+
+\begin{theorem}\label{thm:main}
+\leavevmode
+\begin{enumerate}
+\item $\Gr(M_{14}(13,10))=15$, whereas Conjecture~3 predicts $11$. Hence Conjecture~3 is false.
+\item $\Gr(T_{14}^{2})=10$, whereas Conjecture~1 (with $n=14$, $k=6$) predicts $12$. Hence
+Conjecture~1 is false.
+\item $\Gr(T_{14})=13$. Hence the conclusion of~\cite[Theorem~6]{CGLL} fails for $n=14$.
+\item $\Gr(M_{21}(8,8))=4$, whereas Conjecture~2 predicts $1$. Hence Conjecture~2 is false.
+\end{enumerate}
+\end{theorem}
+
+Parts (1)--(3) are finite computations over the $9{,}694{,}845$ positions reachable from $T_{14}$. We
+carried them out with several programs and also checked them in the Lean~4 proof assistant, so that
+the stated values are theorems of Lean whose statements use only a direct transcription of the
+definitions in~\cite{CGLL} (Section~\ref{sec:lean}). Part~(4) concerns $T_{21}$, which has about
+$9.1\times 10^{10}$ reachable positions. It is checked by three programs, written separately, that
+agree (Section~\ref{sec:computation}); it is \emph{not} formally verified. Theorem~6 of~\cite{CGLL}
+is a conditional statement and is not contradicted; only its hypotheses and its conclusion fail.
+
+The conjectures are well supported by the data available to their authors. Conjectures~1 and~3 hold
+for every $n\le 13$, and Conjecture~2 for every odd $n\le 19$; the smallest counterexamples need a
+search through roughly $10^7$ and $10^{11}$ positions respectively. The conjectured value
+$\Gr(T_n)=1$ for odd $n$ holds for all odd $n\le 21$, and it remains open
+(Section~\ref{sec:open}). Table~\ref{tab:GrT} lists $\Gr(T_n)$ for $n\le 22$.
+
+\begin{table}[h]
+\centering
+\caption{$\Gr(T_n)$ for $1\le n\le 22$. Values that differ from the conjectured $n$ are in bold.
+The entry for $n=22$ comes from one program only (Section~\ref{sec:computation}).}
+\label{tab:GrT}
+\small
+\begin{tabular}{l*{11}{c}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+$\Gr(T_n)$ & 1 & 2 & 1 & 4 & 1 & 6 & 1 & 8 & 1 & 10 & 1\\
+\midrule
+$n$ & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22\\
+$\Gr(T_n)$ & 12 & 1 & \textbf{13} & 1 & 16 & 1 & \textbf{10} & 1 & \textbf{9} & 1 & \textbf{10}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Methods and tool disclosure}
+The computations reported here, the programs that perform them, the independent cross-checks, the
+Lean~4 formalisation and the first draft of this text were produced by AI agents based on Anthropic's
+Claude models, working under the direction of the author. The author chose the problem, directed the
+work and set the verification requirements (independent re-implementation, a kernel-checked
+certificate for $n=14$, no unverified tactics). The results do not rest on the agents' own claims:
+parts (1)--(3) of Theorem~\ref{thm:main} are checked by the Lean kernel (Section~\ref{sec:lean}),
+and part~(4) rests on the agreement of separately written programs (Section~\ref{sec:computation}).
+No part of this note has been peer reviewed. The author is responsible for its content.
+
+\section{Positions and moves}\label{sec:prelim}
+
+Fix $n\ge 1$. We label each square of $T_n$ by the pair $(a,b)$, where $a$ and $b$ are the numbers of
+squares to its left and to its right in its row. Thus the squares are the pairs of non-negative
+integers with $a+b\le n-1$; the top square is $(0,0)$, and the row of $(a,b)$ is $a+b$, counted from
+the top. In the brick arrangement of~\cite[Figure~1]{CGLL} the square $(a,b)$ sits partially on top
+of exactly the squares $(a+1,b)$ and $(a,b+1)$ (when $a+b\le n-2$). So the arcs of $T_n$ are
+$(a,b)\to(a+1,b)$ and $(a,b)\to(a,b+1)$, and the in-neighbours of $(a,b)$ are $(a-1,b)$ and
+$(a,b-1)$, when these exist. The squares $(0,b)$ form the left edge and the squares $(a,0)$ the
+right edge. Equivalently, $(a,b)$ is the interval $\{a,\dots,n-1-b\}$ of bottom squares that it
+covers, and $T_n$ is the set of intervals of $\{0,\dots,n-1\}$ with arcs from each interval to its
+two maximal proper subintervals.
+
+A position is identified with the set $S$ of squares not yet removed, and with the subdigraph of
+$T_n$ induced on $S$, as in~\cite{CGLL}. For $0\le a\le n-1$ the squares $(a,0),(a,1),\dots,(a,n-1-a)$
+form a directed path, which we call the \emph{diagonal}~$a$; it contains $n-a$ squares.
+
+\begin{lemma}[positions]\label{lem:positions}
+Let $S$ be a position reachable from $T_n$, and let $\lambda_a$ be the number of squares of
+diagonal $a$ that have been removed. Then the removed squares of diagonal $a$ are
+$(a,0),\dots,(a,\lambda_a-1)$, and
+\[
+\lambda_0\ge\lambda_1\ge\cdots\ge\lambda_{n-1}\ge 0,\qquad \lambda_a\le n-a .
+\]
+So $S$ is $T_n$ minus a Young diagram $\lambda$ contained in the staircase $(n,n-1,\dots,1)$.
+Conversely, every such $\lambda$ gives a reachable position. There are $C_{n+1}$ of them, where
+$C_m$ is the $m$-th Catalan number.
+\end{lemma}
+
+\begin{proof}
+Call a set $R$ of squares \emph{up-closed} if every in-neighbour of a square of $R$ is in $R$. The
+empty set is up-closed. Suppose the removed set $R$ is up-closed and a move removes an undominated
+path $P$ from $S=T_n\setminus R$. Let $x\in P$ and let $y$ be an in-neighbour of $x$. If $y\in S$
+and $y\notin P$, then $yx$ is an arc from outside $P$ into $P$, which is impossible; so
+$y\in R\cup P$. Hence $R\cup P$ is up-closed, and by induction every reachable position has an
+up-closed removed set. Up-closure applied to $(a,b)\in R$ gives $(a,b-1)\in R$, so the removed part
+of each diagonal is an initial segment; and it gives $(a-1,b)\in R$, so $\lambda_{a-1}\ge
+\lambda_a$. Conversely, a Young diagram in the staircase can be built up one square at a time, and
+adding a corner square $(a,\lambda_a)$ is the removal of a single square with no remaining
+in-neighbour, which is a legal move. Finally, the boundary of $\lambda$ inside the staircase is a
+Dyck path of semilength $n+1$, and this is a bijection; so there are $C_{n+1}$ such diagrams
+(see~\cite{StanleyCatalan}).
+\end{proof}
+
+\begin{remark}\label{rem:count}
+For $n=14$ and $n=21$ the count is $C_{15}=9{,}694{,}845$ and $C_{22}=91{,}482{,}563{,}640$.
+Programs (B) and (C) of Section~\ref{sec:computation}, which do not use Lemma~\ref{lem:positions},
+confirm this description of the reachable positions for $n\le 10$ and for $n\in\{5,8\}\cup\{10,\dots,15\}$
+respectively.
+\end{remark}
+
+The next lemma is what makes the computation feasible: moves are as simple as in Nim.
+
+\begin{lemma}[moves]\label{lem:moves}
+Let $S$ be the position $T_n$ minus the Young diagram $\lambda$. The options of $S$ are exactly the
+positions $T_n$ minus $\mu$, where $\mu\supsetneq\lambda$ is a Young diagram in the staircase that is
+obtained from $\lambda$ either by lengthening one row (increasing a single $\lambda_a$) or by
+lengthening one column. In particular an undominated directed path never changes direction: it lies
+in a single diagonal $\{(a,b): b \text{ varies}\}$ or in a single anti-diagonal
+$\{(a,b): a \text{ varies}\}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:positions}, $S$ is closed downwards: if a square is in $S$, so are its
+out-neighbours. Let $v_1\to v_2\to\cdots\to v_m$ be an undominated directed path in $S$, and suppose
+it turns, say $v_i=(a,b)$, $v_{i+1}=(a+1,b)$, $v_{i+2}=(a+1,b+1)$. The square $u=(a,b+1)$ is an
+out-neighbour of $v_i\in S$, so $u\in S$. Each step of a directed path goes down one row, so the only
+square of the path in the row of $u$ is $v_{i+1}\ne u$. Thus $u\notin P$, and $u$ is an in-neighbour
+of $v_{i+2}\in P$, so the path is dominated. The other turn is symmetric. Hence every undominated
+path is straight.
+
+Consider a path $v_i=(a,\beta+i-1)$, $1\le i\le m$, in diagonal $a$. Since $v_1\in S$ we have
+$\beta\ge\lambda_a$. If $\beta>\lambda_a$, then $(a,\beta-1)\in S\setminus P$ dominates $v_1$; so
+$\beta=\lambda_a$. The other in-neighbour of $v_i$ is $(a-1,\lambda_a+i-1)$ (when $a\ge1$), and it must
+have been removed, that is $\lambda_{a-1}\ge \lambda_a+m$. Conversely, if
+$\lambda_a+m\le\min(\lambda_{a-1},\,n-a)$ (read $\lambda_{-1}=\infty$), the path
+$(a,\lambda_a),\dots,(a,\lambda_a+m-1)$ exists, and each of its squares has all in-neighbours either
+removed or on the path, so it is a legal move. Its effect is $\lambda_a\mapsto\lambda_a+m$, which is
+lengthening row $a$ of $\lambda$ by $m$. Paths in an anti-diagonal correspond in the same way to
+lengthening a column of $\lambda$; this is the mirror image of the argument above.
+\end{proof}
+
+\begin{remark}
+Binyamin and Kniffen~\cite{BK} independently introduced a game they call \emph{Pyranim}, played on
+a triangle of chips: a chip that does not support two remaining chips is removed together with all
+chips resting on it. By Lemma~\ref{lem:positions}, the chips resting on such a chip form a straight
+chain, so by Lemma~\ref{lem:moves} Pyranim from the full triangle of $n$ rows is Pyramid Nim
+on~$T_n$. They study
+the reachable positions (which they put in bijection with Dyck paths and unit interval graphs) and
+count them up to isomorphism, but do not determine Grundy values.
+\end{remark}
+
+\subsection*{The digraphs $T_n^j$ and $M_n(k,\ell)$}
+By Definition~6 of~\cite{CGLL}, $T_n^j$ is $T_n$ minus its top $j$ rows, that is, minus the
+staircase $\lambda=(j,j-1,\dots,1)$. It has $n-j$ rows; Conjecture~1 concerns $T_n^{n-m}$, the
+bottom $m$ rows of $T_n$.
+
+Definition~9 of~\cite{CGLL} defines $M_n(k,\ell)$ as $T_n$ ``with an undominated path on $n-k$
+vertices removed from the left side of $T_n$ followed by the removal of an undominated path on
+$n-1-\ell$ vertices on the right side,'' leaving $k$ squares on the left side and $\ell$ on the right
+side. We read ``side'' as the edge of the pyramid. The first path must then be the top $n-k$ squares
+of the left edge, which include the top square when $k\le n-1$; the second path is the
+$n-1-\ell$ highest remaining squares of the right edge. So
+\[
+M_n(k,\ell)=T_n\setminus\lambda,\qquad \lambda=(n-k,\,1^{\,n-1-\ell}),
+\]
+a hook with arm $n-k$ along the left edge and leg $n-\ell$ along the right edge. By
+Lemma~\ref{lem:moves}, the options of $T_n$ are $T_n$ minus $(t)$ and $T_n$ minus $(1^t)$ for
+$1\le t\le n$, and $T_n\setminus(1^t)=M_n(n-1,n-t)$ while $T_n\setminus(t)$ is its mirror image.
+This agrees with the statement in the proof of~\cite[Theorem~6]{CGLL} that ``the reachable positions
+from $T_n$ are $M_n(n-1,k)$ for integers $0\le k\le n-1$, up to isomorphism,'' and so supports the
+reading. Under this reading, also as in that proof, $M_n(k,k)$ is an option of $M_n(n-1,k)$ for
+$k\le n-2$. Conjecture~1 and the value of $\Gr(T_n)$ do not depend on how Definition~9 is read.
+
+\section{The counterexamples}\label{sec:counterexamples}
+
+\subsection*{Conjecture~3 and $\Gr(T_{14})$}
+Table~\ref{tab:T14} lists the values of the options $M_{14}(13,k)$ of $T_{14}$. For $k\le 9$ they
+are as conjectured, but for $k=10,\dots,13$ they are $15,11,12,10$ instead of $11,10,13,12$. The
+value $13$ does not occur among the options, so $\Gr(T_{14})=13$. Since the values predicted by
+Conjecture~3 form a permutation of $\{0,\dots,n-1\}$ as $k$ varies, the fact that
+$\Gr(T_{14})\ne 14$ already shows that Conjecture~3 fails at $n=14$ under any reading of Definition~9
+for which the options of $T_n$ are the $M_n(n-1,k)$ up to isomorphism; this is Case~2 of the proof
+of~\cite[Theorem~6]{CGLL} read backwards. For $M_{14}(13,10)$ itself the option values are exactly
+$\{0,1,\dots,14\}$, so its value is $15$.
+
+\begin{table}[h]
+\centering
+\caption{The options of $T_{14}$: $\Gr(M_{14}(13,k))$ against Conjecture~3.}
+\label{tab:T14}
+\small
+\begin{tabular}{l*{14}{c}}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13\\
+\midrule
+$\Gr(M_{14}(13,k))$ & 1 & 0 & 3 & 2 & 5 & 4 & 7 & 6 & 9 & 8 & \textbf{15} & \textbf{11} & \textbf{12} & \textbf{10}\\
+Conjecture 3 & 1 & 0 & 3 & 2 & 5 & 4 & 7 & 6 & 9 & 8 & 11 & 10 & 13 & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Conjecture~1}
+Table~\ref{tab:C1} lists $\Gr(T_{14}^{14-m})$, the value of the bottom $m$ rows of $T_{14}$. For even
+$n$, Conjecture~1 predicts $2\lfloor m/2\rfloor$. It fails for $m=12,13,14$. The case $m=12$ is the
+first statement of Conjecture~1 with $k=6$; the cases $m=13$ and $m=14$ are the second and first
+statements with $k=6$ and $k=7$.
+
+\begin{table}[h]
+\centering
+\caption{The bottom $m$ rows of $T_{14}$: $\Gr(T_{14}^{14-m})$ against Conjecture~1.}
+\label{tab:C1}
+\small
+\begin{tabular}{l*{14}{c}}
+\toprule
+$m$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14\\
+\midrule
+$\Gr(T_{14}^{14-m})$ & 0 & 2 & 2 & 4 & 4 & 6 & 6 & 8 & 8 & 10 & 10 & \textbf{10} & \textbf{10} & \textbf{13}\\
+Conjecture 1 & 0 & 2 & 2 & 4 & 4 & 6 & 6 & 8 & 8 & 10 & 10 & 12 & 12 & 14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Conjecture~2}
+For odd $n\le 19$, Conjecture~2 holds: $\Gr(M_n(k,k))=1$ for $0\le k\le n-2$ and
+$\Gr(M_n(n-1,n-1))=0$. At $n=21$ it fails for four values of $k$ (Table~\ref{tab:C2}). The second
+statement, $\Gr(M_{21}(20,20))=0$, still holds.
+
+\begin{table}[h]
+\centering
+\caption{$\Gr(M_{21}(k,k))$ for $0\le k\le 19$; Conjecture~2 predicts $1$ throughout.}
+\label{tab:C2}
+\small
+\begin{tabular}{l*{20}{c}}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19\\
+\midrule
+$\Gr$ & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{4} & \textbf{5} & 1 & 1 & \textbf{0} & \textbf{4} & 1 & 1 & 1 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nevertheless $\Gr(T_{21})=1$. The options $M_{21}(20,k)$, $k=0,\dots,20$, have values
+\[
+9,\ 8,\ 25,\ 27,\ 23,\ 10,\ 16,\ 24,\ 17,\ 19,\ 15,\ 12,\ 14,\ 20,\ 5,\ 21,\ 3,\ 6,\ 2,\ 4,\ 0,
+\]
+which include $0$ and omit $1$. The argument of~\cite[Theorem~6, Case~1]{CGLL} for the absence of $1$
+(namely that $M_n(n-1,k)$ has the option $M_n(k,k)$ of value $1$) is not available for
+$k=8,9,12,13$, but the values there are $17,19,14,20$ anyway.
+
+\section{Computation and cross-checks}\label{sec:computation}
+
+By Lemmas~\ref{lem:positions} and~\ref{lem:moves}, the Grundy values of all positions reachable from
+$T_n$ can be computed by a single pass over the $C_{n+1}$ Young diagrams in the staircase. Every
+option of $\lambda$ is a strictly larger diagram, so processing the diagrams in decreasing
+lexicographic order computes each value after those of its options. The programs below were
+written by two different AI agents (see the disclosure in Section~1); programs (A)--(C) were written
+from the paper~\cite{CGLL} alone.
+
+\begin{enumerate}
+\item[(A)] \emph{Young-diagram solver.} Positions are ranked lexicographically by $\lambda$. The
+rank is a sum $\sum_a P[a][\lambda_a]$ of precomputed table entries, so the rank of each option is
+an $O(1)$ update. One byte per position. Run for every $n\le 20$, and later for $n=21$
+($91{,}482{,}563{,}640$ positions).
+\item[(B)] \emph{Literal search, Python.} A position is the bit mask of remaining vertices of the
+digraph built from~\cite[Definition~3]{CGLL}; the options are all directed paths of the current
+digraph, all enumerated, whose vertex sets pass the undominated test of~\cite[\S2]{CGLL}. No use is
+made of Lemmas~\ref{lem:positions} or~\ref{lem:moves}. All positions for $n\le 10$; it also
+reproduces the paper's results on paths, spiders (\cite[Theorem~1]{CGLL}) and the binary trees
+$B_k$ (\cite[Theorem~2]{CGLL}).
+\item[(C)] \emph{Literal search, C++.} The same literal rule with top-down memoised recursion over
+128-bit vertex sets and its own ranking code; it assumes neither lemma. It agrees with (A) on every
+reachable position for $n=5$, $8$ and $10\le n\le 15$ ($35{,}357{,}670$ positions at $n=15$), and
+it confirms that every
+reachable removed set is a Young diagram.
+\item[(D)] \emph{Component solver.} Positions split into connected components, and the Grundy value
+of a position is the XOR of those of its components (the second remark in~\cite[\S2]{CGLL}). A
+component of width $w$ is described by its column heights; there are $C_{w-1}$ of them. This solver
+tabulates every component of width at most $N$ that occurs in a position reachable from some
+$T_n$, with lexicographic ranking; $N=22$ was reached
+($24{,}466{,}267{,}020$ components of width $22$).
+\item[(E)] \emph{Second component solver.} The same decomposition, but with a different encoding
+(right ends of the columns), colexicographic ranking, and separately written move generation.
+Shares no code with (D). Run for $N=21$.
+\item[(F)] \emph{Definition-level checker.} For a table of component values, it generates the moves
+of each component directly from the definition on the explicit set of squares (remove a directed
+path into which no remaining square outside it has an arc), splits the result into components by
+flood fill, and checks that the stored value is the mex of the option values.
+\end{enumerate}
+
+Programs (A)--(C) were written by one agent, and (D)--(F) by another. Program (A) shares no code
+with (D) or (E). Within each group the programs share no code, but they have the same author.
+Program (A) reproduces the values proved in~\cite{CGLL}, namely Theorems~3--5, Proposition~1 (for
+every choice of third-row squares) and the bounds of~\cite[Lemma~4]{CGLL}, for $n\le 20$; program
+(B) does so for $n\le 10$.
+
+\begin{proposition}[status of the computations]\label{prop:status}
+\leavevmode
+\begin{enumerate}
+\item For $n\in\{5,8\}$ and $10\le n\le 15$, (A) and (C) agree on every reachable position; for
+$n\le 10$, (A) and (B) agree on every reachable position.
+\item For widths $w\le 19$, (F) checked every one of the $656{,}043{,}857$ entries of the table
+produced by (D) and found no mismatch. Since every component of a position reachable from $T_n$ has
+width at most $n$, this certifies all values for $n\le 19$, including Conjecture~2 for odd
+$n\le 19$.
+\item For $n=14$, the complete table of $9{,}694{,}845$ values is checked by the Lean kernel
+(Section~\ref{sec:lean}).
+\item For $n=20$ and $n=21$, (D) and (E) produce, for every width, the same value histogram and the
+same 64-bit position-dependent fingerprint of the whole table. Program (A) gives the same values of
+$\Gr(T_{n})$, of $\Gr(M_{n}(n-1,k))$ and, for $n=21$, of $\Gr(M_{21}(k,k))$. In addition, (F)
+checked $2\times 10^{7}$ randomly sampled entries of each of the widths $20$, $21$ and $22$, with no
+mismatch.
+\item For $n=22$ only (D) has been run; the values for $n=22$ quoted here rest on it and on the
+sampled check in~(4).
+\end{enumerate}
+\end{proposition}
+
+Part~(4) of Theorem~\ref{thm:main} therefore rests on agreement between (A), (D) and (E). Program
+(A) does not use the component decomposition, and (D) and (E) do not use the Young-diagram ranking.
+A fingerprint match is strong evidence that two tables are identical, but it is not a proof. We regard
+part~(4) as established by computation in the usual sense, but it has not been formally verified.
+Full verification of (D)'s table at width $21$ by (F) is feasible but was not done.
+
+\section{Formal verification for $n=14$}\label{sec:lean}
+
+Parts (1)--(3) of Theorem~\ref{thm:main} are proved in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}.
+The development has three layers.
+
+\emph{Definitions.} The game is defined for an arbitrary relation $\mathit{adj}$ on a finite type. A
+position is a finite set $S$ of vertices. A move removes the vertex set of a nonempty duplicate-free
+list of vertices of $S$ that is a chain for $\mathit{adj}$, provided no $y\in S$ outside the list
+has $\mathit{adj}\,y\,x$ for some $x$ in the list. The Grundy value is defined by well-founded
+recursion as the mex of the values of the options, which is~\cite[Definition~2]{CGLL}. The
+squares of $T_n$ are pairs (row, index), placed geometrically, and ``$A$ sits partially on top of
+$B$'' is formalised as: $B$ lies in the row directly below $A$ and the two squares overlap
+horizontally in a segment of positive length. $T_n^j$ and $M_n(k,\ell)$ are transcribed from
+Definitions~6 and~9 with the reading of Section~\ref{sec:prelim}. Conjectures~1 and~3 and the
+conclusion of Theorem~6 are stated over these definitions.
+
+\emph{Structural lemmas, for all $n$.} Lemma~\ref{lem:moves} is proved for every $n$: from $T_n$
+minus a Young diagram, the moves are exactly the row and column lengthenings. Two further theorems
+check the reading of Definition~9: the options of $T_{14}$ are exactly the $M_{14}(13,\ell)$ and
+their mirror images, and $M_{14}(13,10)$ is reached from $T_{14}$ by the two moves that
+Definition~9 describes.
+
+\emph{Certificate.} An untrusted program writes, for each value $v=0,\dots,19$, a bitmap $B_v$ over
+the lexicographic ranks of the $9{,}694{,}845$ Young diagrams (the full table, identical to that of
+program~(A)). For each $v$, a single kernel evaluation checks a bit-parallel identity on natural
+numbers: no position marked in $B_v$ has an option marked in $B_v$, and every position marked with
+a larger value has an option marked in $B_v$. A further check shows that every rank is marked. A
+soundness theorem, proved by strong induction on the number of squares from Lemma~\ref{lem:moves}
+and the definition of the Grundy value, shows that if these checks pass then every marked position
+has the marked value. Every property of the rank table that the proof uses is itself checked by
+evaluation.
+
+The main theorems state, in terms of the definitions above, $\Gr(T_{14})=13$,
+$\Gr(M_{14}(13,\ell))=15,11,12,10$ for $\ell=10,11,12,13$, $\Gr(T_{14}^1)=\Gr(T_{14}^2)=10$, the
+negations of Conjectures~1 and~3, and the negation of the conclusion of Theorem~6. The trusted base
+is the Lean kernel (including its arbitrary-precision arithmetic on natural numbers, which does most
+of the work) and the definitions. The proofs use no \texttt{sorry}, no \texttt{native\_decide} and
+no added axioms; \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} for every main theorem. The bitmaps are loaded from files by a small
+elaboration command that only introduces definitions of numerals; a wrong numeral could only make a
+kernel check fail. All modules were also replayed through the kernel a second time with \texttt{leanchecker}. As a
+sanity check, moving the single entry $M_{14}(13,10)$ from $B_{15}$ to $B_{11}$ makes the kernel
+reject the check for $v=11$.
+
+What is \emph{not} formalised: the reading of ``sits partially on top of'' and of Definition~9 is a
+modelling choice (supported by the two theorems above); Grundy invariance under mirror image is not
+proved, and is not needed; Conjecture~3 is stated for $n\ge 2$, although Definition~9 requires
+$n\ge 3$, which does not affect the witness $n=14$. No value for $n\ne 14$, and in particular
+nothing about Conjecture~2, is formally verified.
+
+\section{Further data}\label{sec:data}
+
+Table~\ref{tab:ext} summarises how Conjectures~1 and~3 fail for even $n$ from $14$ to $22$. For
+$n=16$ both fail although $\Gr(T_{16})=16$: the values of the options of $T_{16}$ are still a
+permutation of $\{0,\dots,15\}$, but not the conjectured one. For even $n\le 22$ no failure of
+Conjecture~1 occurs with $m\le 9$ rows and no failure of Conjecture~3 with $k\le 7$.
+
+\begin{table}[h]
+\centering
+\caption{Even $n$: the first failure of Conjecture~1 (smallest number $m$ of bottom rows) and of
+Conjecture~3 (smallest $k$), with the computed and conjectured values. The last column counts the
+$k$ for which Conjecture~3 fails.}
+\label{tab:ext}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $\Gr(T_n)$ & first $m$ & $\Gr(T_n^{n-m})$ / conj. & first $k$ & $\Gr(M_n(n-1,k))$ / conj.\ \ (\# $k$)\\
+\midrule
+14 & 13 & 12 & 10 / 12 & 10 & 15 / 11 \ \ (4)\\
+16 & 16 & 12 & 11 / 12 & 9 & 10 / 8 \ \ (6)\\
+18 & 10 & 13 & 10 / 12 & 8 & 11 / 9 \ \ (8)\\
+20 & 9 & 10 & 8 / 10 & 8 & 14 / 9 \ \ (11)\\
+22 & 10 & 12 & 10 / 12 & 8 & 24 / 9 \ \ (13)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For odd $n$ the picture is different. For every odd $n\le 21$:
+\begin{itemize}
+\item $\Gr(T_n)=1$, so removing the top square is a winning first move (its result $M_n(n-1,n-1)$
+has value $0$);
+\item the odd half of Conjecture~1 holds: the bottom $m$ rows of $T_n$ have value $m\bmod 2$, for
+every $m\le n$.
+\end{itemize}
+A heuristic explanation of the conjectures is that $M_n(k,\ell)$ looks like a copy of $T_{n-2}$ with
+two ``flaps'' of $k$ and $\ell$ squares, which might be expected to behave like Nim heaps. For odd
+$n$ this is literally true for small $n$: the identities
+\[
+\Gr(M_n(k,\ell))=\Gr(T_{n-2})\oplus k\oplus \ell\quad(k,\ell\le n-2),\qquad
+\Gr(M_n(n-1,\ell))=(n-1)\oplus \ell,
+\]
+where $\oplus$ is Nim addition, hold exactly for $n=3,5,7,9$. The number of pairs $k\le \ell$ for
+which they fail is $2,5,28,79,116,172$ for $n=11,13,15,17,19,21$, yet every pair with $k,\ell\le 7$
+still satisfies them for all odd $n\le 21$. On the diagonal $k=\ell\le n-2$ the first identity reduces
+to Conjecture~2 when $\Gr(T_{n-2})=1$; the diagonal is the last part to break.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}
+Is $\Gr(T_n)=1$ for every odd $n$? Since $T_n$ is an $\mathcal N$-position~\cite[Lemma~3]{CGLL},
+some option of $T_n$ has value $0$, so by Lemma~\ref{lem:moves} the question is whether
+$\Gr(M_n(n-1,k))\ne 1$ for all $0\le k\le n-1$. The answer is yes for odd $n\le 21$. The route
+through Conjecture~2 is closed from $n=21$ on, and we know of no other argument.
+\end{question}
+
+\begin{question}
+For odd $n$, do the bottom $m$ rows of $T_n$ always have value $m\bmod 2$ (the odd half of
+Conjecture~1)? This holds for odd $n\le 21$; for $m\le 3$ it is~\cite[Theorems~3--5]{CGLL}.
+\end{question}
+
+\begin{question}
+For even $n$ and fixed $m$, is $\Gr(T_n^{n-m})=2\lfloor m/2\rfloor$ for all $n\ge m$? This is proved
+for $m\le 3$ in~\cite[Theorems~3--5]{CGLL} and holds for $m\le 9$ and even $n\le 22$. Similarly, is
+Conjecture~3 true for each fixed $k$ (it holds for $k\le 7$ and even $n\le 22$)?
+\end{question}
+
+\begin{question}
+For even $n$ the values $\Gr(T_n)$ for $n=2,4,\dots,22$ are 2, 4, 6, 8, 10, 12, 13, 16, 10, 9, 10. Is
+$\Gr(T_n)=n$ for infinitely many even $n$? Is $\Gr(T_n)<n$ for all sufficiently large even $n$?
+\end{question}
+
+The next odd case, $n=23$, was not attempted: $T_{23}$ has $C_{24}\approx 1.3\times 10^{12}$
+reachable positions, and the component table of programs (D) and (E) would need
+$C_{22}\approx 3.4\times 10^{11}$ entries of width~$23$.
+
+\subsection*{Acknowledgements}
+The author thanks S.~J.~Curran, D.~Gray, S.~C.~Locke and R.~M.~Low for introducing the game and for
+stating their conjectures precisely enough to be tested. The use of AI tools is described in the
+Methods and tool disclosure in Section~1.
+
+\appendix
+\section{Reproducibility}\label{app:repro}
+
+All programs, logs and the Lean development are available at
+\url{https://github.com/12fn/pyramid-nim-conjectures}. Paths below are relative to the root of that
+repository. The components are:
+{\sloppy
+\begin{itemize}
+\item \texttt{verify/}: programs (A) \texttt{pyr.cpp}, (B) \texttt{brute.py} with
+\texttt{validate.py}, and (C) \texttt{literal.cpp}; per-$n$ outputs for $n\le 20$ and the output of (A) for $n=21$
+(\texttt{out/pyr21\_methodA.out.gz}); the full $n=14$
+table \texttt{cert/G14.bin.gz}, whose uncompressed SHA-256 is
+\[\texttt{b9d6f09eb2ce978bce0e60457f762232}\allowbreak\texttt{13e5c769cf29b807417d1974242bd694},\]
+and an independent
+local check \texttt{checkcert.py}, which recomputes the mex with the unpruned literal rule at
+$T_{14}$, $T_{14}^1$, $T_{14}^2$, all $196$ digraphs $M_{14}(k,\ell)$, all their options and
+$3000$ random positions ($8{,}176$ checks, no failures).
+\item \texttt{conjecture2/}: programs (D) \texttt{pyrbig.cpp}, \texttt{pyrbig2.cpp}, (E)
+\texttt{pyr2.cpp}, (F) \texttt{verify.cpp}, with their logs (\texttt{run21.out},
+\texttt{run22.out}, \texttt{pyr2\_21.out}, \texttt{verify19.out}).
+\item \texttt{lean/}: the Lean development (\texttt{PyrNim/*.lean}), the untrusted generator of
+the bitmaps, and a build script that regenerates the data, compiles every module and replays it
+with \texttt{leanchecker}.
+\item \texttt{paper/anc/tables.py}: re-derives every number in Tables~\ref{tab:T14}--\ref{tab:ext} and in
+Section~\ref{sec:data} from the log \texttt{conjecture2/run22.out} of program (D), without solving.
+\end{itemize}
+}
+
+\emph{Typical commands.}
+\begin{verbatim}
+cd verify; g++ -O2 -march=native -o pyr pyr.cpp
+for n in $(seq 1 20); do ./pyr $n; done
+cd ../conjecture2
+g++ -O2 -march=native -fopenmp -o pyr2 pyr2.cpp; ./pyr2 21 6
+g++ -O2 -march=native -fopenmp -o verify verify.cpp; ./verify tab19.bin 19 6 0
+cd ../lean; FC=<Lean 4.33.1 + Mathlib dir> ./build.sh
+\end{verbatim}
+
+\emph{Resources} (on a 32-core machine with 186\,GB of memory, at most 6 cores used). Program (A)
+needs one byte per position: $9.7$\,MB for $n=14$, $24.5$\,GB and about $25$ minutes for $n=20$,
+and about $89$\,GB and $82$ minutes for $n=21$. Programs (D) and (E) need $9$\,GB for widths up to
+$21$ and run in about $20$--$25$ minutes on $6$ cores; (D) up to width $22$ needs $33$\,GB and about
+$95$ minutes. The full check by (F) up to width $19$ takes about $35$ minutes. The Lean build takes
+about $8$ minutes; each of the twenty kernel checks needs about $21$\,GB of memory, and they must be
+run one at a time.
+
+\begin{thebibliography}{9}
+
+\bibitem{BK}
+Y.~Binyamin and E.~Kniffen, \emph{Enumerating Pyranim isomorphisms}, preprint,
+arXiv:2611.16153 (2026).
+
+\bibitem{CGLL}
+S.~J.~Curran, D.~Gray, S.~C.~Locke and R.~M.~Low, \emph{Pyramid Nim}, Integers \textbf{22} (2022),
+Paper No.~G2, 15 pp. Zbl 1496.91034. doi:10.5281/zenodo.10999630.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in:
+Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021,
+625--635.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN
+International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+
+\bibitem{Siegel}
+A.~N.~Siegel, \emph{Combinatorial Game Theory}, Graduate Studies in Mathematics \textbf{146},
+American Mathematical Society, Providence, RI, 2013.
+
+\bibitem{StanleyCatalan}
+R.~P.~Stanley, \emph{Catalan Numbers}, Cambridge University Press, Cambridge, 2015.
+
+\end{thebibliography}
+
+\end{document}

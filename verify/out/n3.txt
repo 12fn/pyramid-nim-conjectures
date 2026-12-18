@@ -1,0 +1,17 @@
+n=3 states=14 maxGrundy=3 time=0.00s
+GrT 3 1
+Ttrunc n=3 j=0 rows=3 gr=1
+Ttrunc n=3 j=1 rows=2 gr=0
+Ttrunc n=3 j=2 rows=1 gr=1
+Ttrunc n=3 j=3 rows=0 gr=0
+M n=3 k=0 l=0 gr=1
+M n=3 k=0 l=1 gr=0
+M n=3 k=0 l=2 gr=2
+M n=3 k=1 l=0 gr=0
+M n=3 k=1 l=1 gr=1
+M n=3 k=1 l=2 gr=3
+M n=3 k=2 l=0 gr=2
+M n=3 k=2 l=1 gr=3
+M n=3 k=2 l=2 gr=0
+B n=3 mask=0 k=0 gr=0
+B n=3 mask=1 k=1 gr=1

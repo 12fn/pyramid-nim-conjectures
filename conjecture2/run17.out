@@ -1,0 +1,17 @@
+n=1 Gr(T_n)=1 | bottom m rows: 1 | options M(n-1,k) k=0..n-1: 0 | comps(width n)=1 maxGr=1 zeros=0 ones=1 moves=1 time=0.0s
+n=2 Gr(T_n)=2 | bottom m rows: 0 2 | options M(n-1,k) k=0..n-1: 1 0 | comps(width n)=1 maxGr=2 zeros=0 ones=0 moves=3 time=0.0s
+n=3 Gr(T_n)=1 | bottom m rows: 1 0 1 | options M(n-1,k) k=0..n-1: 2 3 0 | Conj2 M(k,k) k=0..n-2: 1 1 ; M(n-1,n-1)=0 Conj2 HOLDS | comps(width n)=2 maxGr=1 zeros=1 ones=1 moves=9 time=0.0s
+n=4 Gr(T_n)=4 | bottom m rows: 0 2 2 4 | options M(n-1,k) k=0..n-1: 1 0 3 2 | comps(width n)=5 maxGr=4 zeros=0 ones=0 moves=30 time=0.0s
+n=5 Gr(T_n)=1 | bottom m rows: 1 0 1 0 1 | options M(n-1,k) k=0..n-1: 4 5 6 7 0 | Conj2 M(k,k) k=0..n-2: 1 1 1 1 ; M(n-1,n-1)=0 Conj2 HOLDS | comps(width n)=14 maxGr=7 zeros=5 ones=5 moves=105 time=0.0s
+n=6 Gr(T_n)=6 | bottom m rows: 0 2 2 4 4 6 | options M(n-1,k) k=0..n-1: 1 0 3 2 5 4 | comps(width n)=42 maxGr=6 zeros=3 ones=2 moves=378 time=0.0s
+n=7 Gr(T_n)=1 | bottom m rows: 1 0 1 0 1 0 1 | options M(n-1,k) k=0..n-1: 6 7 4 5 2 3 0 | Conj2 M(k,k) k=0..n-2: 1 1 1 1 1 1 ; M(n-1,n-1)=0 Conj2 HOLDS | comps(width n)=132 maxGr=7 zeros=34 ones=34 moves=1386 time=0.0s
+n=8 Gr(T_n)=8 | bottom m rows: 0 2 2 4 4 6 6 8 | options M(n-1,k) k=0..n-1: 1 0 3 2 5 4 7 6 | comps(width n)=429 maxGr=8 zeros=46 ones=45 moves=5148 time=0.0s
+n=9 Gr(T_n)=1 | bottom m rows: 1 0 1 0 1 0 1 0 1 | options M(n-1,k) k=0..n-1: 8 9 10 11 12 13 14 15 0 | Conj2 M(k,k) k=0..n-2: 1 1 1 1 1 1 1 1 ; M(n-1,n-1)=0 Conj2 HOLDS | comps(width n)=1430 maxGr=15 zeros=279 ones=277 moves=19305 time=0.0s
+n=10 Gr(T_n)=10 | bottom m rows: 0 2 2 4 4 6 6 8 8 10 | options M(n-1,k) k=0..n-1: 1 0 3 2 5 4 7 6 9 8 | comps(width n)=4862 maxGr=14 zeros=601 ones=593 moves=72930 time=0.0s
+n=11 Gr(T_n)=1 | bottom m rows: 1 0 1 0 1 0 1 0 1 0 1 | options M(n-1,k) k=0..n-1: 10 11 9 8 14 15 12 13 2 3 0 | Conj2 M(k,k) k=0..n-2: 1 1 1 1 1 1 1 1 1 1 ; M(n-1,n-1)=0 Conj2 HOLDS | comps(width n)=16796 maxGr=15 zeros=2726 ones=2704 moves=367615 time=0.0s
+n=12 Gr(T_n)=12 | bottom m rows: 0 2 2 4 4 6 6 8 8 10 10 12 | options M(n-1,k) k=0..n-1: 1 0 3 2 5 4 7 6 9 8 11 10 | comps(width n)=58786 maxGr=17 zeros=7282 ones=7235 moves=1106441 time=0.0s
+n=13 Gr(T_n)=1 | bottom m rows: 1 0 1 0 1 0 1 0 1 0 1 0 1 | options M(n-1,k) k=0..n-1: 12 13 15 14 9 8 10 11 4 5 6 7 0 | Conj2 M(k,k) k=0..n-2: 1 1 1 1 1 1 1 1 1 1 1 1 ; M(n-1,n-1)=0 Conj2 HOLDS | comps(width n)=208012 maxGr=18 zeros=29462 ones=29322 moves=4180136 time=0.0s
+n=14 Gr(T_n)=13 | bottom m rows: 0 2 2 4 4 6 6 8 8 10 10 10 10 13 | options M(n-1,k) k=0..n-1: 1 0 3 2 5 4 7 6 9 8 15 11 12 10 | comps(width n)=742900 maxGr=19 zeros=88991 ones=88646 moves=16689480 time=0.1s
+n=15 Gr(T_n)=1 | bottom m rows: 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 | options M(n-1,k) k=0..n-1: 13 12 17 19 16 10 8 9 7 6 4 5 2 3 0 | Conj2 M(k,k) k=0..n-2: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 ; M(n-1,n-1)=0 Conj2 HOLDS | comps(width n)=2674440 maxGr=20 zeros=340601 ones=338937 moves=62660161 time=0.2s
+n=16 Gr(T_n)=16 | bottom m rows: 0 2 2 4 4 6 6 8 8 10 10 11 13 13 15 16 | options M(n-1,k) k=0..n-1: 1 0 3 2 5 4 7 6 9 10 8 12 13 11 14 15 | comps(width n)=9694845 maxGr=20 zeros=1097979 ones=1090763 moves=244369073 time=0.9s
+n=17 Gr(T_n)=1 | bottom m rows: 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 | options M(n-1,k) k=0..n-1: 16 17 12 18 19 20 9 10 21 22 4 7 11 13 2 23 0 | Conj2 M(k,k) k=0..n-2: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 ; M(n-1,n-1)=0 Conj2 HOLDS | comps(width n)=35357670 maxGr=23 zeros=4094172 ones=4064184 moves=940042004 time=4.0s
