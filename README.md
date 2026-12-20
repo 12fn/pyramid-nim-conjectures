@@ -183,6 +183,10 @@ This writes `paper/paper.pdf` (9 pages). Tectonic downloads its TeX bundle on fi
 
 ## Prior work and credit
 
+**Prior-work audit (audited 19 December 2026).**
+
+No prior refutation of [Curran–Gray–Locke–Low’s three conjectures](https://math.colgate.edu/~integers/wg2/wg2.pdf#page=12) (2022) surfaced, but the citing-work search was incomplete and one index missed a [known citation](https://arxiv.org/pdf/2611.16153#page=2). So we state novelty only as far as that search went.
+
 The game, the digraphs T_n^j and M_n(k, l), Theorems 1-6 and all three conjectures are due to
 S. J. Curran, D. Gray, S. C. Locke and R. M. Low, "Pyramid Nim", *Integers* 22 (2022), Paper G2,
 doi:10.5281/zenodo.10999630. Their paper is not redistributed here. The conjectures were well
